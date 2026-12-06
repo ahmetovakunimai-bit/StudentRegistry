@@ -17,3 +17,7 @@ wwwroot/uploads/photos/*
 tests/node_modules/
 tests/package*.json
 tests/files/
+
+# 7-апта: тест шығыстары
+
+tests/out/*.json

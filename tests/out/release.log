@@ -1,0 +1,14 @@
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5260
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /tmp/release
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: StudentRegistry.Services.PhotoService[0]
+      Фото сақталды: 58fac10d-f178-4ce3-8568-f05cd2656c58.png
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

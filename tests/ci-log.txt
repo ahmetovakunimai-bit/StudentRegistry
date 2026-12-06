@@ -1,43 +1,84 @@
 You can invoke the tool using the following command: dotnet-ef
 Tool 'dotnet-ef' (version '8.0.11') was successfully installed.
   Determining projects to restore...
-  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 1.87 sec).
+  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 1.7 sec).
   StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Debug/net8.0/StudentRegistry.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:08.84
-PASS 1 Мамандық бойынша іздеу («деректер», кіші әріппен): табылды 5, бетте 5
-PASS 2 Тегі бойынша іздеу («сапарова»): 1 жазба
-PASS 3 Табылмайтын сөз («qwerty123»): хабар көрінді: true
-PASS 4 Бос іздеу жолы: табылды 14, 3 бет
-PASS 5 «ов» бойынша іздеп, келесі бетке өту: /Students?searchString=ов&pageNumber=2; 1-бетте 5, 2-бетте 5
-PASS 6 pageNumber=-5: 1-бет
-PASS 7 PNG фото жүктеу (360×360): /uploads/photos/602ab765-0373-469e-9939-f445a01e1854.png
-PASS 8 .exe және .txt файлдары: exe: «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; txt: «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; сақталған: 0
-PASS 9 3 МБ JPG: «Фото көлемі 2 МБ-қа дейін болуы керек.»; сақталған: 0
-PASS 10 Фото таңдамай Edit сақтау: /uploads/photos/602ab765-0373-469e-9939-f445a01e1854.png
-PASS 11 /uploads/photos/evil.html ашу: HTTP 404
-Өтті 11/11
-warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
-      No XML encryptor configured. Key {fb45fb8b-9641-4070-9d44-ea15c42dfd65} may be persisted to storage in unencrypted form.
-info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://localhost:5240
+Time Elapsed 00:00:08.44
+=== 1. Development ===
+PASS T01 Дұрыс деректермен тіркелу — Тіркелді, /Students бетіне өтті
+PASS T03 Student арқылы Admin әрекетін ашу — /Account/AccessDenied, HTTP 403
+PASS T03б Student тізімде Өзгерту/Жою батырмаларын көрмейді — «Жою» батырмасы: 0
+PASS T02 Қате құпиясөзбен кіру — «Email немесе құпиясөз қате», Login бетінде қалды
+PASS T11 Бос формамен тіркелу — 4 өрісте хабар, бет: /Account/Register
+FAIL T16 Бұрын тіркелген email-мен тіркелу — хабар: «Username 'student1796543742939@test.kz' is already taken. Email 'student1796543742939@test.kz' is already taken.»
+PASS T12 Lockout: 5 рет қате құпиясөз — 5-әрекетте құлыпталды; дұрыс құпиясөзбен: әлі құлыпта
+PASS T04 Студент қосу және өзгерту — Id=15; Details: жаңа мамандық көрінеді
+PASS T05 Аты және мамандығы бойынша іздеу — аты: 1, мамандығы: 5 (бетте)
+PASS T06 Іздеу шартымен бет ауыстыру — /Students?searchString=ов&pageNumber=2
+PASS T15 Бос іздеу нәтижесі — 0 жол, хабар: true
+PASS T07 PNG фото жүктеу — /uploads/photos/bbeec81d-242c-44b8-9f45-c1c23b1f20ba.png
+PASS T08 Рұқсат етілмеген файл (.exe) — «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; сақталды: 0
+PASS T13 2 МБ-тан үлкен файл (3 МБ) — «Фото көлемі 2 МБ-қа дейін болуы керек.»; сақталды: 0
+PASS T14 Студентті жою (Admin) — Details: HTTP 404; фото: HTTP 404
+[dev] 14/15 өтті
+=== 2. Production + уақытша ThrowTest ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Release/net8.0/StudentRegistry.dll
+  StudentRegistry -> /tmp/prod/
+FAIL T09 Production режимінде қате туғызу — HTTP 500; бетте техникалық мәлімет: жоқ; RequestId: жоқ
+[prod] 0/1 өтті
+FAIL T17 Production-да миграция автоматты орындалмайды — Қосымша іске қосылғанда миграцияны өзі қолданды (кестелер: 10)
+=== 3. Таза Release ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Release/net8.0/StudentRegistry.dll
+  StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/publish/
+резервтік көшірме:
+  (алғашқы жариялау — көшірме жоқ)
+Build started...
+Build succeeded.
+Done.
+PASS T10 Release жинағын таза ортада іске қосу — басты бет HTTP 200; студенттер: 14; /Home/ThrowTest: HTTP 404
+PASS S-T01 Smoke: тіркелу (Release) — /Students
+PASS S-T03 Smoke: Student → Delete (Release) — /Account/AccessDenied, HTTP 403
+PASS S-T05 Smoke: іздеу (Release) — 5 жол
+PASS S-T07 Smoke: PNG жүктеу (Release) — /uploads/photos/58fac10d-f178-4ce3-8568-f05cd2656c58.png (HTTP 200)
+[smoke] 5/5 өтті
+Test-josparы.md: 19/22
+=== prod.log (соңы) ===
 info: Microsoft.Hosting.Lifetime[0]
-      Application started. Press Ctrl+C to shut down.
-info: Microsoft.Hosting.Lifetime[0]
-      Hosting environment: Development
-info: Microsoft.Hosting.Lifetime[0]
-      Content root path: /home/runner/work/StudentRegistry/StudentRegistry
+      Content root path: /tmp/prod
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
-info: StudentRegistry.Services.PhotoService[0]
-      Фото сақталды: 602ab765-0373-469e-9939-f445a01e1854.png
-warn: StudentRegistry.Controllers.StudentsController[0]
-      Фото қабылданбады: setup.exe, 9 байт
-warn: StudentRegistry.Controllers.StudentsController[0]
-      Фото қабылданбады: notes.txt, 10 байт
-warn: StudentRegistry.Controllers.StudentsController[0]
-      Фото қабылданбады: big.jpg, 3146240 байт
+fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]
+      An unhandled exception has occurred while executing the request.
+      System.InvalidOperationException: T09: әдейі туғызылған қате
+         at StudentRegistry.Controllers.ThrowTestController.Index() in /home/runner/work/StudentRegistry/StudentRegistry/Controllers/ThrowTestController.cs:line 7
+         at lambda_method365(Closure, Object, Object[])
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

@@ -1,0 +1,20 @@
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+      No XML encryptor configured. Key {d203c440-31bd-43e0-907f-f48e06a8b783} may be persisted to storage in unencrypted form.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5240
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/runner/work/StudentRegistry/StudentRegistry
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: StudentRegistry.Services.PhotoService[0]
+      Фото сақталды: bbeec81d-242c-44b8-9f45-c1c23b1f20ba.png
+warn: StudentRegistry.Controllers.StudentsController[0]
+      Фото қабылданбады: tool.exe, 9 байт
+warn: StudentRegistry.Controllers.StudentsController[0]
+      Фото қабылданбады: w7-big.jpg, 3145828 байт
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
