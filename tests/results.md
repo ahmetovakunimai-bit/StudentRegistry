@@ -8,5 +8,7 @@
 | 4 | Бос іздеу жолы | барлық 14 студент, 3 бет | табылды 14, 3 бет | ✅ |
 | 5 | «ов» бойынша іздеп, келесі бетке өту | searchString сақталады, pageNumber=2 | /Students?searchString=ов&pageNumber=2; 1-бетте 5, 2-бетте 5 | ✅ |
 | 6 | pageNumber=-5 | 1-бет | 1-бет | ✅ |
-| 7 | PNG фото жүктеу (360×360) | профильде фото, атауы Guid | /uploads/photos/2eb35a14-40ad-47a1-90e1-61fefdd35908.png | ✅ |
-| 0 | Қате | - | page.waitForNavigation: Timeout 30000ms exceeded. | ❌ |
+| 7 | PNG фото жүктеу (360×360) | профильде фото, атауы Guid | /uploads/photos/f9e9ec05-da52-45bc-a65d-ebf786a2d426.png | ✅ |
+| 8 | .exe және .txt файлдары | қате кеңейтім хабары, жазба сақталмайды | exe: «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; txt: «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; сақталған: 0 | ✅ |
+| 9 | 3 МБ JPG | 2 МБ шегі туралы хабар, жазба сақталмайды | «Фото көлемі 2 МБ-қа дейін болуы керек.»; сақталған: 0 | ✅ |
+| 0 | Қате | - | page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL | ❌ |

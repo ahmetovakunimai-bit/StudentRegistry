@@ -16,8 +16,10 @@ public class StudentEditViewModel
     [Display(Name = "Мамандығы"), Required(ErrorMessage = "Мамандықты енгізіңіз"), StringLength(100)]
     public string Specialty { get; set; } = "";
 
+    // string? — міндетті емес өріс. <Nullable>enable</Nullable> қосулы кезде жай string
+    // MVC үшін автоматты түрде [Required] болып саналады (тестілеу кезінде табылды).
     [Display(Name = "Тобы"), StringLength(20)]
-    public string GroupName { get; set; } = "";
+    public string? GroupName { get; set; }
 
     [Display(Name = "Фото")]
     public IFormFile? Photo { get; set; }
