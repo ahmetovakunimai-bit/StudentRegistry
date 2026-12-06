@@ -1,0 +1,19 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+
+# SQLite дерекқоры
+*.db
+*.db-shm
+*.db-wal
+
+# Жүктелген фотолар (бума қалады)
+wwwroot/uploads/photos/*
+!wwwroot/uploads/photos/.gitkeep
+
+# Тест құралдары
+tests/node_modules/
+tests/package*.json
+tests/files/

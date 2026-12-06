@@ -1,0 +1,15 @@
+@model StudentEditViewModel
+@{ ViewData["Title"] = "Өзгерту"; }
+<div class="sr-panel">
+    <h3 class="mb-3">Студентті өзгерту</h3>
+    @if (!string.IsNullOrEmpty(Model.ExistingPhoto))
+    {
+        <img src="@Model.ExistingPhoto" class="sr-photo mb-3" width="80" height="80" alt="қазіргі фото" />
+    }
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_Fields" model="Model" />
+        <button type="submit" class="btn btn-success mt-3" id="saveBtn">Сақтау</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link mt-3">Бас тарту</a>
+    </form>
+</div>

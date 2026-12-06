@@ -1,0 +1,17 @@
+@model Student
+@{ ViewData["Title"] = Model.LastName; ViewData["PhotoSize"] = 150; }
+<div class="sr-panel d-flex gap-4 align-items-center">
+    <partial name="_Photo" model="Model" />
+    <div>
+        <h2 class="mb-1">@Model.LastName @Model.FirstName</h2>
+        <div class="text-secondary">@Model.Specialty</div>
+        <div class="text-secondary">Тобы: @Model.GroupName</div>
+        <div class="mt-3">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Тізімге</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-success">Өзгерту</a>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+You can invoke the tool using the following command: dotnet-ef
+Tool 'dotnet-ef' (version '8.0.11') was successfully installed.
+  Determining projects to restore...
+  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 2.45 sec).
+  StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Debug/net8.0/StudentRegistry.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.70
+Build started...
+Build succeeded.
+Done. To undo this action, use 'ef migrations remove'
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Debug/net8.0/StudentRegistry.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.27
+PASS 1 Мамандық бойынша іздеу («деректер», кіші әріппен): табылды 5, бетте 5
+PASS 2 Тегі бойынша іздеу («сапарова»): 1 жазба
+PASS 3 Табылмайтын сөз («qwerty123»): хабар көрінді: true
+PASS 4 Бос іздеу жолы: табылды 14, 3 бет
+PASS 5 «ов» бойынша іздеп, келесі бетке өту: /Students?searchString=ов&pageNumber=2; 1-бетте 5, 2-бетте 5
+PASS 6 pageNumber=-5: 1-бет
+PASS 7 PNG фото жүктеу (360×360): /uploads/photos/2eb35a14-40ad-47a1-90e1-61fefdd35908.png
+page.waitForNavigation: Timeout 30000ms exceeded.
+=========================== logs ===========================
+waiting for navigation until "networkidle"
+============================================================
+    at clickNav (/home/runner/work/StudentRegistry/StudentRegistry/tests/e2e.mjs:39:45)
+    at newStudent (/home/runner/work/StudentRegistry/StudentRegistry/tests/e2e.mjs:46:9)
+    at async file:///home/runner/work/StudentRegistry/StudentRegistry/tests/e2e.mjs:95:3 {
+  log: [],
+  name: 'TimeoutError'
+}
+FAIL 0 Қате: page.waitForNavigation: Timeout 30000ms exceeded.
+Өтті 7/8
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+      No XML encryptor configured. Key {7a0a9baa-91f7-41c8-975d-580ff0e3e5e8} may be persisted to storage in unencrypted form.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5240
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/runner/work/StudentRegistry/StudentRegistry
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: StudentRegistry.Services.PhotoService[0]
+      Фото сақталды: 2eb35a14-40ad-47a1-90e1-61fefdd35908.png

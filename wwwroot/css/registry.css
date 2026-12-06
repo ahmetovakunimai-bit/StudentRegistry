@@ -1,0 +1,9 @@
+body { background: #f3f7f5; }
+.sr-header { background: #1f6f54; }
+.sr-logo { color: #fff; font-weight: 700; letter-spacing: .06em; }
+.sr-link { color: #cfe9de; text-decoration: none; }
+.sr-panel { background: #fff; border: 1px solid #e1ece7; border-radius: 12px; padding: 1.25rem; }
+.sr-list .list-group-item { border-color: #e1ece7; }
+.sr-photo { border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.sr-pager .page-item.active .page-link { background: #1f6f54; border-color: #1f6f54; }
+.sr-pager .page-link { color: #1f6f54; }

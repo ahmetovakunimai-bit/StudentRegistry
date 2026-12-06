@@ -1,0 +1,10 @@
+@model StudentEditViewModel
+@{ ViewData["Title"] = "Жаңа студент"; }
+<div class="sr-panel">
+    <h3 class="mb-3">Жаңа студент</h3>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <partial name="_Fields" model="Model" />
+        <button type="submit" class="btn btn-success mt-3" id="saveBtn">Сақтау</button>
+        <a asp-action="Index" class="btn btn-link mt-3">Бас тарту</a>
+    </form>
+</div>

@@ -1,0 +1,10 @@
+@model Student
+@{ ViewData["Title"] = "Жою"; }
+<div class="sr-panel">
+    <h3>Жоюды растаңыз</h3>
+    <p>@Model.LastName @Model.FirstName — @Model.Specialty</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Жою</button>
+        <a asp-action="Index" class="btn btn-link">Бас тарту</a>
+    </form>
+</div>

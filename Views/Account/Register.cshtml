@@ -1,0 +1,17 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Тіркелу"; }
+<div class="sr-panel mx-auto" style="max-width:460px">
+    <h3 class="mb-3">Тіркелу</h3>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+        <label asp-for="DisplayName" class="form-label"></label>
+        <input asp-for="DisplayName" class="form-control" /><span asp-validation-for="DisplayName" class="text-danger small"></span>
+        <label asp-for="Email" class="form-label mt-2"></label>
+        <input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span>
+        <label asp-for="Password" class="form-label mt-2"></label>
+        <input asp-for="Password" class="form-control" /><span asp-validation-for="Password" class="text-danger small"></span>
+        <label asp-for="ConfirmPassword" class="form-label mt-2"></label>
+        <input asp-for="ConfirmPassword" class="form-control" /><span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+        <button type="submit" class="btn btn-success w-100 mt-3">Тіркелу</button>
+    </form>
+</div>
