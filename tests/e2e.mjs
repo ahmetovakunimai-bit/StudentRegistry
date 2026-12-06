@@ -104,7 +104,7 @@ try {
   const s9 = await exists('үлкенбаев');
   rec(9, '3 МБ JPG', '2 МБ шегі туралы хабар, жазба сақталмайды', `«${e3}»; сақталған: ${s9}`, e3.includes('2 МБ') && s9 === 0);
 
-  await go(editUrl);
+  await page.goto(editUrl, { waitUntil: 'networkidle' });
   await page.fill('#GroupName', 'БИ-23А');
   await clickNav('#saveBtn');
   const src2 = await page.locator('img.sr-photo').getAttribute('src').catch(() => null);

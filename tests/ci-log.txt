@@ -1,38 +1,28 @@
 You can invoke the tool using the following command: dotnet-ef
 Tool 'dotnet-ef' (version '8.0.11') was successfully installed.
   Determining projects to restore...
-  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 1.84 sec).
+  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 1.87 sec).
   StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Debug/net8.0/StudentRegistry.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:10.00
+Time Elapsed 00:00:08.84
 PASS 1 Мамандық бойынша іздеу («деректер», кіші әріппен): табылды 5, бетте 5
 PASS 2 Тегі бойынша іздеу («сапарова»): 1 жазба
 PASS 3 Табылмайтын сөз («qwerty123»): хабар көрінді: true
 PASS 4 Бос іздеу жолы: табылды 14, 3 бет
 PASS 5 «ов» бойынша іздеп, келесі бетке өту: /Students?searchString=ов&pageNumber=2; 1-бетте 5, 2-бетте 5
 PASS 6 pageNumber=-5: 1-бет
-PASS 7 PNG фото жүктеу (360×360): /uploads/photos/f9e9ec05-da52-45bc-a65d-ebf786a2d426.png
+PASS 7 PNG фото жүктеу (360×360): /uploads/photos/602ab765-0373-469e-9939-f445a01e1854.png
 PASS 8 .exe және .txt файлдары: exe: «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; txt: «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; сақталған: 0
 PASS 9 3 МБ JPG: «Фото көлемі 2 МБ-қа дейін болуы керек.»; сақталған: 0
-page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
-Call log:
-  - navigating to "http://localhost:5240http://localhost:5240/Students/Edit/1", waiting until "networkidle"
-
-    at go (/home/runner/work/StudentRegistry/StudentRegistry/tests/e2e.mjs:38:24)
-    at /home/runner/work/StudentRegistry/StudentRegistry/tests/e2e.mjs:107:9 {
-  log: [
-    '  - navigating to "http://localhost:5240http://localhost:5240/Students/Edit/1", waiting until "networkidle"'
-  ],
-  name: 'Error'
-}
-FAIL 0 Қате: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
-Өтті 9/10
+PASS 10 Фото таңдамай Edit сақтау: /uploads/photos/602ab765-0373-469e-9939-f445a01e1854.png
+PASS 11 /uploads/photos/evil.html ашу: HTTP 404
+Өтті 11/11
 warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
-      No XML encryptor configured. Key {dd8834bf-78f0-4ad0-97c4-b90d4cb03b78} may be persisted to storage in unencrypted form.
+      No XML encryptor configured. Key {fb45fb8b-9641-4070-9d44-ea15c42dfd65} may be persisted to storage in unencrypted form.
 info: Microsoft.Hosting.Lifetime[14]
       Now listening on: http://localhost:5240
 info: Microsoft.Hosting.Lifetime[0]
@@ -44,7 +34,7 @@ info: Microsoft.Hosting.Lifetime[0]
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
 info: StudentRegistry.Services.PhotoService[0]
-      Фото сақталды: f9e9ec05-da52-45bc-a65d-ebf786a2d426.png
+      Фото сақталды: 602ab765-0373-469e-9939-f445a01e1854.png
 warn: StudentRegistry.Controllers.StudentsController[0]
       Фото қабылданбады: setup.exe, 9 байт
 warn: StudentRegistry.Controllers.StudentsController[0]
