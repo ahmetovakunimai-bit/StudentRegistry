@@ -36,7 +36,8 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
             return RedirectToAction("Index", "Students");
         }
         if (res.Succeeded) { await users.DeleteAsync(user); ModelState.AddModelError("", "Рөл берілмеді, қайталап көріңіз."); } // рөлсіз пайдаланушы қалмайды
-        foreach (var e in res.Errors) ModelState.AddModelError("", e.Description);
+        // UserName = Email болғандықтан, Identity бір себепке екі хабар береді — қайталанбасын
+        foreach (var d in res.Errors.Select(e => e.Description).Distinct()) ModelState.AddModelError("", d);
         return View(model);
     }
 

@@ -9,6 +9,6 @@ info: Microsoft.Hosting.Lifetime[0]
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
 info: StudentRegistry.Services.PhotoService[0]
-      Фото сақталды: 58fac10d-f178-4ce3-8568-f05cd2656c58.png
+      Фото сақталды: eab31f6c-1b99-4ba3-aceb-542f681de438.png
 info: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...

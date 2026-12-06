@@ -1,5 +1,5 @@
 warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
-      No XML encryptor configured. Key {d203c440-31bd-43e0-907f-f48e06a8b783} may be persisted to storage in unencrypted form.
+      No XML encryptor configured. Key {107d9f53-40e8-4d6a-b869-ef55783f34af} may be persisted to storage in unencrypted form.
 info: Microsoft.Hosting.Lifetime[14]
       Now listening on: http://localhost:5240
 info: Microsoft.Hosting.Lifetime[0]
@@ -11,7 +11,7 @@ info: Microsoft.Hosting.Lifetime[0]
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
 info: StudentRegistry.Services.PhotoService[0]
-      Фото сақталды: bbeec81d-242c-44b8-9f45-c1c23b1f20ba.png
+      Фото сақталды: 736e0591-3b1a-4f2b-9cd9-5d35c1fffaae.png
 warn: StudentRegistry.Controllers.StudentsController[0]
       Фото қабылданбады: tool.exe, 9 байт
 warn: StudentRegistry.Controllers.StudentsController[0]

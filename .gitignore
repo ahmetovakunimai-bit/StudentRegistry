@@ -21,3 +21,7 @@ tests/files/
 # 7-апта: тест шығыстары
 
 tests/out/*.json
+
+# Құпиялар (7-апта)
+appsettings.*.local.json
+secrets.json

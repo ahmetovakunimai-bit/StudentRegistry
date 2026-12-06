@@ -14,22 +14,42 @@ public static class Seed
         using var scope = app.Services.CreateScope();
         var sp = scope.ServiceProvider;
         var db = sp.GetRequiredService<RegistryDbContext>();
-        await db.Database.MigrateAsync();
+        var log = sp.GetRequiredService<ILoggerFactory>().CreateLogger("Seed");
+
+        // Миграция тек Development-та автоматты. Production-да оны қосымша өзі ІСТЕМЕЙДІ:
+        // алдымен резервтік көшірме, содан кейін dotnet ef database update (README).
+        if (app.Environment.IsDevelopment())
+        {
+            await db.Database.MigrateAsync();
+        }
+        else
+        {
+            var pending = (await db.Database.GetPendingMigrationsAsync()).ToList();
+            if (pending.Count > 0)
+            {
+                log.LogCritical("Дерекқорда {Count} миграция қолданылмаған: {Names}. Резервтік көшірме жасап, " +
+                                "'dotnet ef database update' орындаңыз. Seed өткізіп жіберілді.", pending.Count, string.Join(", ", pending));
+                return;
+            }
+        }
 
         var roles = sp.GetRequiredService<RoleManager<IdentityRole>>();
         foreach (var r in new[] { AdminRole, StudentRole })
             if (!await roles.RoleExistsAsync(r))
                 await roles.CreateAsync(new IdentityRole(r));
 
-        // Admin: деректер user-secrets / environment variables ішінен (Admin:Email, Admin:Password)
-        var email = app.Configuration["Admin:Email"];
-        var password = app.Configuration["Admin:Password"];
+        // Admin: деректер user-secrets / environment variables ішінен (AdminUser:Email, AdminUser:Password)
+        var email = app.Configuration["AdminUser:Email"];
+        var password = app.Configuration["AdminUser:Password"];
         var users = sp.GetRequiredService<UserManager<ApplicationUser>>();
         if (!string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(password) && await users.FindByEmailAsync(email) is null)
         {
             var admin = new ApplicationUser { UserName = email, Email = email, DisplayName = "Әкімші" };
-            if ((await users.CreateAsync(admin, password)).Succeeded)
+            var created = await users.CreateAsync(admin, password);
+            if (created.Succeeded)
                 await users.AddToRoleAsync(admin, AdminRole);
+            else
+                log.LogError("Admin құрылмады: {Errors}", string.Join("; ", created.Errors.Select(e => e.Code)));
         }
 
         if (await db.Students.AnyAsync()) return;

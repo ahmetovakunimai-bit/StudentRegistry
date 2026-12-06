@@ -1,39 +1,39 @@
 You can invoke the tool using the following command: dotnet-ef
 Tool 'dotnet-ef' (version '8.0.11') was successfully installed.
   Determining projects to restore...
-  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 1.7 sec).
+  Restored /home/runner/work/StudentRegistry/StudentRegistry/StudentRegistry.csproj (in 1.76 sec).
   StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Debug/net8.0/StudentRegistry.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:08.44
+Time Elapsed 00:00:12.52
 === 1. Development ===
 PASS T01 Дұрыс деректермен тіркелу — Тіркелді, /Students бетіне өтті
 PASS T03 Student арқылы Admin әрекетін ашу — /Account/AccessDenied, HTTP 403
 PASS T03б Student тізімде Өзгерту/Жою батырмаларын көрмейді — «Жою» батырмасы: 0
 PASS T02 Қате құпиясөзбен кіру — «Email немесе құпиясөз қате», Login бетінде қалды
 PASS T11 Бос формамен тіркелу — 4 өрісте хабар, бет: /Account/Register
-FAIL T16 Бұрын тіркелген email-мен тіркелу — хабар: «Username 'student1796543742939@test.kz' is already taken. Email 'student1796543742939@test.kz' is already taken.»
+PASS T16 Бұрын тіркелген email-мен тіркелу — хабар: «Бұл email бұрыннан тіркелген. Басқа email жазыңыз немесе жүйеге кіріңіз.»
 PASS T12 Lockout: 5 рет қате құпиясөз — 5-әрекетте құлыпталды; дұрыс құпиясөзбен: әлі құлыпта
 PASS T04 Студент қосу және өзгерту — Id=15; Details: жаңа мамандық көрінеді
 PASS T05 Аты және мамандығы бойынша іздеу — аты: 1, мамандығы: 5 (бетте)
 PASS T06 Іздеу шартымен бет ауыстыру — /Students?searchString=ов&pageNumber=2
 PASS T15 Бос іздеу нәтижесі — 0 жол, хабар: true
-PASS T07 PNG фото жүктеу — /uploads/photos/bbeec81d-242c-44b8-9f45-c1c23b1f20ba.png
+PASS T07 PNG фото жүктеу — /uploads/photos/736e0591-3b1a-4f2b-9cd9-5d35c1fffaae.png
 PASS T08 Рұқсат етілмеген файл (.exe) — «Қате кеңейтім: тек .jpg, .jpeg, .png файлдарын жүктеуге болады.»; сақталды: 0
 PASS T13 2 МБ-тан үлкен файл (3 МБ) — «Фото көлемі 2 МБ-қа дейін болуы керек.»; сақталды: 0
 PASS T14 Студентті жою (Admin) — Details: HTTP 404; фото: HTTP 404
-[dev] 14/15 өтті
+[dev] 15/15 өтті
 === 2. Production + уақытша ThrowTest ===
   Determining projects to restore...
   All projects are up-to-date for restore.
   StudentRegistry -> /home/runner/work/StudentRegistry/StudentRegistry/bin/Release/net8.0/StudentRegistry.dll
   StudentRegistry -> /tmp/prod/
-FAIL T09 Production режимінде қате туғызу — HTTP 500; бетте техникалық мәлімет: жоқ; RequestId: жоқ
-[prod] 0/1 өтті
-FAIL T17 Production-да миграция автоматты орындалмайды — Қосымша іске қосылғанда миграцияны өзі қолданды (кестелер: 10)
+PASS T09 Production режимінде қате туғызу — HTTP 500; бетте техникалық мәлімет: жоқ; RequestId: бар
+[prod] 1/1 өтті
+PASS T17 Production-да миграция автоматты орындалмайды — Кестелер құрылмады; журналда ескерту: бар
 === 3. Таза Release ===
   Determining projects to restore...
   All projects are up-to-date for restore.
@@ -48,19 +48,19 @@ PASS T10 Release жинағын таза ортада іске қосу — ба
 PASS S-T01 Smoke: тіркелу (Release) — /Students
 PASS S-T03 Smoke: Student → Delete (Release) — /Account/AccessDenied, HTTP 403
 PASS S-T05 Smoke: іздеу (Release) — 5 жол
-PASS S-T07 Smoke: PNG жүктеу (Release) — /uploads/photos/58fac10d-f178-4ce3-8568-f05cd2656c58.png (HTTP 200)
+PASS S-T07 Smoke: PNG жүктеу (Release) — /uploads/photos/eab31f6c-1b99-4ba3-aceb-542f681de438.png (HTTP 200)
 [smoke] 5/5 өтті
-Test-josparы.md: 19/22
+Test-josparы.md: 22/22
 === prod.log (соңы) ===
-info: Microsoft.Hosting.Lifetime[0]
-      Content root path: /tmp/prod
-warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
-      Failed to determine the https port for redirect.
-fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]
-      An unhandled exception has occurred while executing the request.
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+fail: StudentRegistry.Controllers.HomeController[0]
+      Өңделмеген қате: /Home/ThrowTest, RequestId=00-8948771dafa2d18eefddf8d08f2d0758-454f8a0755cf8160-00
       System.InvalidOperationException: T09: әдейі туғызылған қате
          at StudentRegistry.Controllers.ThrowTestController.Index() in /home/runner/work/StudentRegistry/StudentRegistry/Controllers/ThrowTestController.cs:line 7
-         at lambda_method365(Closure, Object, Object[])
+         at lambda_method24(Closure, Object, Object[])
          at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
          at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
          at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)

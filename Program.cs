@@ -7,7 +7,7 @@ using StudentRegistry.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<RegistryDbContext>(o => o
-    .UseSqlite(builder.Configuration.GetConnectionString("RegistryDb"))
+    .UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))
     .AddInterceptors(new NormalizeNamesInterceptor()));
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(o =>
@@ -19,6 +19,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(o =>
         o.User.RequireUniqueEmail = true;
         o.Lockout.MaxFailedAccessAttempts = 5;
     })
+    .AddErrorDescriber<KazakhIdentityErrorDescriber>()   // Identity хабарлары қазақша (T16)
     .AddEntityFrameworkStores<RegistryDbContext>()
     .AddDefaultTokenProviders();
 
@@ -33,7 +34,13 @@ builder.Services.AddScoped<IPhotoService, PhotoService>();
 
 var app = builder.Build();
 
-if (!app.Environment.IsDevelopment())
+// Қателер: Development-та толық бет (тек әзірлеушіге), Production-да қысқа хабар + RequestId,
+// ал толық мәлімет журналға жазылады (HomeController.Error).
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
